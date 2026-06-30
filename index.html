@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Joyeux Anniversaire Merveille</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 30%, #4a8db7 60%, #b3d9f2 80%, #ffffff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* === Animation des bulles en arrière-plan === */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: floatBubble linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatBubble {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+
+        /* === Conteneur principal === */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 40px 35px;
+            box-shadow: 0 30px 80px rgba(0, 20, 60, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* === Titre avec animation === */
+        .title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #b3d9f2, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3);
+            animation: shimmer 3s infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-top: -6px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        /* === Badge date === */
+        .date-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 8px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 12px 0 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+
+        /* === Score 61% === */
+        .score-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 6px;
+            margin: 16px 0 8px;
+        }
+
+        .big-number {
+            font-size: 7rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #80c6e8, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            animation: pulseNumber 2s ease-in-out infinite;
+            text-shadow: 0 0 60px rgba(255,255,255,0.2);
+        }
+
+        @keyframes pulseNumber {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .percent {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+
+        .label-score {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* === Message personnalisé === */
+        .message-box {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 20px 24px;
+            border-radius: 24px;
+            margin: 20px 0 24px;
+            border-left: 4px solid rgba(255, 255, 255, 0.6);
+            color: white;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .message-box strong {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* === Galerie photos === */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 24px 0 20px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            animation: photoFloat 4s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .photo-frame:nth-child(2) { animation-delay: 0.5s; }
+        .photo-frame:nth-child(3) { animation-delay: 1s; }
+        .photo-frame:nth-child(4) { animation-delay: 1.5s; }
+        .photo-frame:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.06) translateY(-4px) !important;
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Badge "Merveille" sur les photos */
+        .photo-frame .photo-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 20, 50, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 4px 16px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .photo-frame:hover .photo-label {
+            opacity: 1;
+        }
+
+        /* === Emojis décoratifs === */
+        .emojis-row {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            font-size: 2.4rem;
+            margin: 16px 0 10px;
+            animation: emojiBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes emojiBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* === Bouton Surprise === */
+        .btn-surprise {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 16px 44px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            letter-spacing: 2px;
+        }
+
+        .btn-surprise:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+            box-shadow: 0 12px 50px rgba(0, 20, 80, 0.3);
+            border-color: white;
+        }
+
+        /* === Footer === */
+        .footer {
+            margin-top: 22px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            animation: heartBeat 1.6s ease-in-out infinite;
+            color: #ff6b8a;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* === Responsive === */
+        @media (max-width: 600px) {
+            .title { font-size: 2.6rem; }
+            .big-number { font-size: 5rem; }
+            .container { padding: 28px 18px; }
+            .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .message-box { font-size: 1rem; padding: 16px; }
+            .subtitle { font-size: 1rem; }
+        }
+
+        @media (max-width: 400px) {
+            .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .big-number { font-size: 4rem; }
+            .title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- === Bulles d'arrière-plan === -->
+    <div id="bubble-container"></div>
+
+    <!-- === Conteneur principal === -->
+    <div class="container">
+
+        <!-- Titre -->
+        <div class="title">✨ Merveille ✨</div>
+        <div class="subtitle">• Notre étoile •</div>
+
+        <!-- Date -->
+        <div class="date-badge">🎂 30 JUIN • ANNIVERSAIRE</div>
+
+        <!-- Score 61% -->
+        <div class="score-wrapper">
+            <span class="big-number">61</span>
+            <span class="percent">%</span>
+        </div>
+        <div class="label-score">📚 BAC 2026</div>
+
+        <!-- Message -->
+        <div class="message-box">
+            <strong>61% au bac</strong>, mais <strong>100% dans nos cœurs</strong> ❤️<br>
+            Tu es bien plus qu'un chiffre, Merveille.<br>
+            Joyeux anniversaire, et merci d'être toi. 🌟
+        </div>
+
+        <!-- === GALERIE PHOTOS - Met tes images dans un dossier "img" === -->
+        <div class="gallery">
+            <div class="photo-frame">
+                <img src="img/IMG-20260608-WA0053.jpg" alt="Photo Merveille 1">
+                <div class="photo-label">📸 Merveille</div>
+            </div>
+            <div class="photo-frame">
+                <img src="img/IMG-20260614-WA0023(1).jpg" alt="Photo Merveille 2">
+                <div class="photo-label">📸 Merveille</div>
+            </div>
+            <div class="photo-frame">
+                <img src="img/IMG-20260614-WA0025(1).jpg" alt="Photo Merveille 3">
+                <div class="photo-label">📸 Merveille</div>
+            </div>
+            <div class="photo-frame">
+                <img src="./img/brigitte bac.jpg" alt="Photo Merveille 4">
+                <div class="photo-label">📸 Merveille</div>
+            </div>
+            
+        </div>
+
+        <!-- Emojis -->
+        <div class="emojis-row">
+            <span>🎉</span>
+            <span>🎈</span>
+            <span>🎁</span>
+            <span>💎</span>
+            <span>🌟</span>
+            <span>💐</span>
+        </div>
+
+        <!-- Bouton -->
+        <button class="btn-surprise" onclick="launchSurprise()">
+            💖 Faire pleuvoir des cœurs
+        </button>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="heart-pulse">❤️</span> Spécialement pour toi, Merveille <span class="heart-pulse">❤️</span>
+        </div>
+
+    </div>
+
+    <script>
+        // === Génération des bulles en arrière-plan ===
+        const bubbleContainer = document.getElementById('bubble-container');
+        for (let i = 0; i < 25; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 80 + 20;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = (Math.random() * 20 + 15) + 's';
+            bubble.style.animationDelay = (Math.random() * 20) + 's';
+            bubble.style.background = `rgba(255, 255, 255, ${Math.random() * 0.06 + 0.02})`;
+            bubbleContainer.appendChild(bubble);
+        }
+
+        // === Pluie de cœurs (surprise) ===
+        function launchSurprise() {
+            const btn = document.querySelector('.btn-surprise');
+            btn.textContent = '🎊 Merci, Merveille ! 🎊';
+            btn.style.background = 'rgba(255, 215, 0, 0.3)';
+            btn.style.borderColor = '#ffd700';
+
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = ['❤️', '💖', '💗', '💕', '✨', '🌟', '🎉'][Math.floor(Math.random() * 7)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-30px';
+                    heart.style.fontSize = (Math.random() * 34 + 20) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.transition = 'all 3.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    heart.style.opacity = '1';
+                    heart.style.filter = 'drop-shadow(0 0 20px rgba(255,255,255,0.3))';
+                    document.body.appendChild(heart);
+
+                    const angle = (Math.random() - 0.5) * 400;
+                    const distance = Math.random() * 300 + 200;
+
+                    setTimeout(() => {
+                        heart.style.transform = `translate(${angle}px, ${window.innerHeight + 80}px) rotate(${Math.random()*720}deg) scale(${Math.random()*0.8+0.6})`;
+                        heart.style.opacity = '0.2';
+                    }, 20);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 70);
+            }
+        }
+
+        // === Animation automatique au chargement ===
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const container = document.querySelector('.container');
+                container.style.animation = 'none';
+                container.offsetHeight;
+                container.style.animation = 'fadeInUp 1s ease-out';
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
